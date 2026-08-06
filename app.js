@@ -74,7 +74,7 @@ app.get( '/', function( req, res ){
   res.contentType( 'application/json; charset=utf-8' );
 
   var body = { status: true, hello: 'Hello.' };
-  var lang = process.env.LANG ? process.env.LANG : ''; 
+  var lang = process.env.LANGUAGE ? process.env.LANGUAGE : ''; 
   if( !lang ){
     var langs = req.headers['accept-language'];
     if( langs ){
@@ -83,10 +83,13 @@ app.get( '/', function( req, res ){
         var lang = langs[i].split( ';' )[0];
         if( lang.indexOf( '-' ) > 0 ){
           lang = lang.split( '-' )[0].toLowerCase();
-          if( lang && hellos[lang] ){
-            break;
-          }
         } 
+
+        lang = lang.toLowerCase();
+
+        if( lang && hellos[lang] ){
+          break;
+        }
       }
     }
   }
