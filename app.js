@@ -83,7 +83,9 @@ app.get( '/', function( req, res ){
         var lang = langs[i].split( ';' )[0];
         if( lang.indexOf( '-' ) > 0 ){
           lang = lang.split( '-' )[0].toLowerCase();
-          break;
+          if( lang && hellos[lang] ){
+            break;
+          }
         } 
       }
     }
